@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Simulazione del tunnel quantistico con barriera rettangolare e coefficienti fisici calcolati in tempo reale." />
+  <title>Simulatore dell'Effetto Tunnel Quantistico</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content compact">
+      <h1>Effetto tunnel quantistico</h1>
+    </div>
+  </header>
+
+  <main>
+    <section class="simulator-shell container" aria-label="Simulatore principale">
+      <div class="canvas-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Simulazione dell’onda</h2>
+            <p class="simulation-note">Se V₀ aumenta sopra E, la particella fa più fatica a passare: cresce κ = √(2m(V₀−E)) e quindi T diminuisce. Non è l’altezza disegnata dell’onda che conta, ma la differenza V₀−E.</p>
+          </div>
+        </div>
+
+        <canvas id="simulationCanvas" width="1100" height="560" aria-label="Grafico della barriera di potenziale e dell'onda quantistica"></canvas>
+
+        <div class="legend" aria-label="Legenda del grafico">
+          <span><i class="legend-wave"></i> Onda ψ</span>
+          <span><i class="legend-barrier"></i> Barriera</span>
+          <span><i class="legend-energy"></i> Energia E</span>
+          <span><i class="legend-potential"></i> Potenziale V(x)</span>
+        </div>
+
+        <div class="action-row">
+          <button id="playBtn" class="primary-btn">Play</button>
+          <button id="pauseBtn">Pausa</button>
+          <button id="resetBtn">Reset</button>
+          <p id="dynamicMessage" class="dynamic-message" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <aside class="control-panel" aria-label="Controlli e valori calcolati">
+        <div class="preset-row">
+          <button class="preset active" data-preset="electron">Elettrone</button>
+          <button class="preset" data-preset="proton">Protone</button>
+          <button class="preset" data-preset="alpha">Particella α</button>
+        </div>
+
+        <div class="controls">
+          <label>
+            <span>Energia particella E</span>
+            <output id="energyOut">4.20</output>
+            <input id="energy" type="range" min="0.5" max="10" step="0.05" value="4.2" />
+          </label>
+          <label>
+            <span>Altezza barriera V<sub>0</sub></span>
+            <output id="barrierHeightOut">6.00</output>
+            <input id="barrierHeight" type="range" min="1" max="12" step="0.05" value="6" />
+          </label>
+          <label>
+            <span>Larghezza barriera a</span>
+            <output id="barrierWidthOut">1.25</output>
+            <input id="barrierWidth" type="range" min="0.2" max="3" step="0.05" value="1.25" />
+          </label>
+          <label>
+            <span>Massa particella m</span>
+            <output id="massOut">1.00</output>
+            <input id="mass" type="range" min="0.2" max="8" step="0.05" value="1" />
+          </label>
+          <label>
+            <span>Velocità animazione</span>
+            <output id="speedOut">1.00×</output>
+            <input id="speed" type="range" min="0.25" max="2.5" step="0.05" value="1" />
+          </label>
+        </div>
+
+        <div class="readouts" aria-live="polite">
+          <h3>Valori calcolati</h3>
+          <div class="readout"><span>Regime</span><strong id="regimeOut">E &lt; V₀</strong></div>
+          <div class="readout"><span>Possibilità di passare T</span><strong id="transmissionOut">0%</strong></div>
+          <div class="meter" aria-label="Barra probabilità trasmissione"><span id="transmissionBar"></span></div>
+          <div class="readout"><span>Probabilità riflessione R</span><strong id="reflectionOut">0%</strong></div>
+          <div class="meter reflection" aria-label="Barra probabilità riflessione"><span id="reflectionBar"></span></div>
+          <div class="readout"><span>Lunghezza d’onda λ</span><strong id="wavelengthOut">0</strong></div>
+          <div class="readout"><span>Coeff. decadimento κ</span><strong id="kappaOut">0</strong></div>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

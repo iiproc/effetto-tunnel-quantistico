@@ -1,0 +1,184 @@
+:root {
+  --bg: #eef2f7;
+  --paper: #ffffff;
+  --panel: #f8fafc;
+  --line: #cbd5e1;
+  --text: #1f2937;
+  --muted: #5b6778;
+  --blue: #2563eb;
+  --violet: #7c3aed;
+  --orange: #f59e0b;
+  --red: #dc2626;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container {
+  width: min(1120px, calc(100% - 20px));
+  margin: 0 auto;
+}
+
+.site-header {
+  background: #ffffff;
+  border-bottom: 2px solid var(--line);
+}
+
+.header-content { padding: 18px 0 14px; }
+.header-content.compact h1 { margin-bottom: 0; }
+
+h1, h2, h3, p { margin-top: 0; }
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  line-height: 1.1;
+}
+
+h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+h3 { margin-bottom: 8px; }
+
+.simulation-note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.simulator-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 0 26px;
+}
+
+.canvas-panel,
+.control-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.panel-header h2 { margin-bottom: 0; }
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fffdf7;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 18px; height: 3px; border-radius: 99px; display: inline-block; }
+.legend-wave { background: var(--blue); }
+.legend-barrier { background: var(--orange); }
+.legend-energy { background: #111827; }
+.legend-potential { background: var(--red); }
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 12px;
+}
+
+button {
+  min-height: 40px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: #f1f5f9;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover { background: #e2e8f0; }
+.primary-btn { background: #dbeafe; border-color: #60a5fa; }
+
+.dynamic-message {
+  flex: 1 1 260px;
+  margin: 0;
+  color: #334155;
+  font-size: .92rem;
+}
+
+.control-panel { position: sticky; top: 10px; }
+
+.preset-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.preset { font-size: .78rem; padding: 8px 5px; }
+.preset.active { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
+
+.controls { display: grid; gap: 14px; }
+.controls label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 10px;
+  color: var(--muted);
+  font-weight: bold;
+  font-size: .92rem;
+}
+output { color: var(--text); font-variant-numeric: tabular-nums; }
+input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--blue); }
+
+.readouts {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.readout {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #e2e8f0;
+  color: var(--muted);
+}
+.readout strong { color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+.meter { height: 9px; background: #e5e7eb; border: 1px solid #cbd5e1; border-radius: 999px; overflow: hidden; margin: 4px 0 8px; }
+.meter span { display: block; height: 100%; width: 0; background: var(--blue); transition: width .15s linear; }
+.meter.reflection span { background: var(--orange); }
+
+@media (max-width: 920px) {
+  .simulator-shell { grid-template-columns: 1fr; }
+  .control-panel { position: static; }
+}
+@media (max-width: 620px) {
+  .panel-header { flex-direction: column; }
+  .preset-row { grid-template-columns: 1fr; }
+  .action-row button { flex: 1; }
+}
